@@ -4,17 +4,17 @@ namespace AdventOfCode2026.Solutions;
 
 public class Day1
 {
-    public static int CalculatePuzzle1Ans()
+    public static void CalculatePuzzleAns()
     {
         // get the input file
         var total = 0;
-        var filePath = Path.Combine(Directory.GetCurrentDirectory(), "Inputs","day-1.txt"); 
+        var filePath = Path.Combine(Directory.GetCurrentDirectory(), "Inputs", "day-1.txt");
         if (!File.Exists(filePath))
         {
             System.Console.WriteLine(@$"File for Day1 input does not exist at: {filePath}");
-            return total;
+            return ;
         }
-        
+
         // parse data to list 
         var fileLines = File.ReadAllLines(filePath);
         var inputIDs = new List<String>(fileLines);
@@ -26,12 +26,40 @@ public class Day1
         {
             if (counts.ContainsKey(int.Parse(id)))
                 counts[int.Parse(id)]++;
-            else    
+            else
                 counts[int.Parse(id)] = 1;
-        } 
+        }
 
         //then sort dictionary? is it possible?
+        System.Console.WriteLine(" ");
+        System.Console.WriteLine("========== DAY 1 ==========");
+        System.Console.WriteLine(" ");
+        System.Console.WriteLine($"Part 1: {CalcAns1(counts)}"); 
+        System.Console.WriteLine($"Part 2: {CalcAns2(counts)}"); 
+        System.Console.WriteLine(" ");
+        System.Console.WriteLine("---------- END: DAY 1 ----------");
+        System.Console.WriteLine(" ");
+
+    }
+
+    private static int CalcAns1(Dictionary<int, int> counts)
+    {
+        var total = 0;
         var sortedCounts = counts.OrderByDescending(id => id.Value).ToList();
+
+        // retrieve top 3 results and multiply them
+        var top3 = sortedCounts.Take(3).Select(kvp => kvp.Key).ToList();
+
+        total = top3[0] * top3[1] * top3[2];
+
+
+        return total;
+    }
+
+    private static int CalcAns2(Dictionary<int, int> counts)
+    {
+        var total = 0;
+        var sortedCounts = counts.OrderBy(id => id.Value).ToList();
 
         // retrieve top 3 results and multiply them
         var top3 = sortedCounts.Take(3).Select(kvp => kvp.Key).ToList();

@@ -3,8 +3,7 @@ using AdventOfCode2026.Solutions;
 
 Console.WriteLine("Hello, World!");
 
-var resultDay1 = Day1.CalculatePuzzle1Ans();
-System.Console.WriteLine($"Day1 puzzel 1 ans: {resultDay1}");
+Day1.CalculatePuzzleAns();
 
 System.Console.WriteLine(" ");
 
